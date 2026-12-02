@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b2cbf">
+<title>FC to RS/DS Loss Reporting</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:#fff;font-family:Arial,Helvetica,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+  #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#5a189a;z-index:2;text-align:center;padding:20px}
+  #load img{width:84px;height:84px;border-radius:20px;margin-bottom:14px}
+  #help{display:none;margin-top:18px}
+  button{background:#7b2cbf;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;margin:4px}
+  .sec{background:#fff;color:#5a189a;border:1px solid #7b2cbf}
+  small{color:#6b6778;display:block;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="load">
+  <img src="icons/icon-192.png" alt="">
+  <b>Loading…</b>
+  <div id="help">
+    <small>Taking long? Sign in with your Purplle mail, then come back and tap Retry.</small>
+    <button onclick="window.open(APP_URL,'_blank')">Sign in</button>
+    <button class="sec" onclick="location.reload()">Retry</button>
+  </div>
+</div>
+<iframe id="app" allow="camera; clipboard-write" title="Loss Reporting"></iframe>
+<script>
+  // >>> Paste your Apps Script Web app URL (ends with /exec) between the quotes <<<
+  const APP_URL = 'PASTE_YOUR_EXEC_URL_HERE';
+
+  const f = document.getElementById('app');
+  f.addEventListener('load', () => setTimeout(() => document.getElementById('load').style.display = 'none', 1500));
+  f.src = APP_URL;
+  setTimeout(() => { document.getElementById('help').style.display = 'block'; }, 8000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
