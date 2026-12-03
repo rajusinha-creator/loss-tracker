@@ -3,25 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#7b2cbf">
+<meta name="theme-color" content="#673ab7">
 <title>FC to RS/DS Loss Reporting</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <style>
-  html,body{margin:0;height:100%;background:#fff;font-family:Arial,Helvetica,sans-serif}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
-  #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#5a189a;z-index:2;text-align:center;padding:20px}
-  #load img{width:84px;height:84px;border-radius:20px;margin-bottom:14px}
-  #help{display:none;margin-top:18px}
-  button{background:#7b2cbf;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;margin:4px}
-  .sec{background:#fff;color:#5a189a;border:1px solid #7b2cbf}
-  small{color:#6b6778;display:block;margin-top:8px}
+  html,body{margin:0;height:100%;background:#673ab7;font-family:Arial,Helvetica,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f6f3fb}
+  #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#4527a0 0%,#673ab7 55%,#8e6fd6 100%);color:#fff;z-index:2;text-align:center;padding:20px}
+  #load img{width:112px;height:112px;border-radius:28px;box-shadow:0 14px 40px #0004}
+  #load h1{margin:22px 0 4px;font-size:21px}
+  #load p{margin:0;opacity:.85;font-size:13px}
+  #bar{margin-top:28px;width:120px;height:4px;background:#ffffff33;border-radius:9px;overflow:hidden}
+  #bar i{display:block;height:100%;width:40%;background:#fff;border-radius:9px;animation:ld 1.1s infinite ease-in-out}
+  @keyframes ld{0%{margin-left:-40%}100%{margin-left:100%}}
+  #help{display:none;margin-top:22px}
+  button{background:#fff;color:#4527a0;border:0;border-radius:12px;padding:11px 18px;font-size:15px;font-weight:700;margin:4px}
+  .sec{background:transparent;color:#fff;border:1px solid #fff}
+  small{display:block;opacity:.85;margin-bottom:6px}
 </style>
 </head>
 <body>
 <div id="load">
   <img src="icon-192.png" alt="">
-  <b>Loading…</b>
+  <h1>Loss Reporting</h1>
+  <p>FC → RS / DS · Purplle Operations</p>
+  <div id="bar"><i></i></div>
   <div id="help">
     <small>Taking long? Sign in with your Purplle mail, then come back and tap Retry.</small>
     <button onclick="window.open(APP_URL,'_blank')">Sign in</button>
@@ -33,9 +40,9 @@
   const APP_URL = 'https://script.google.com/a/macros/purplle.com/s/AKfycby7_2WrYU5qVPcnGqSoNpA04ZwgU5BEoPTVwAghrKhyFScOH9jyHErcUoqymU0720-Gcg/exec';
 
   const f = document.getElementById('app');
-  f.addEventListener('load', () => setTimeout(() => document.getElementById('load').style.display = 'none', 1500));
+  f.addEventListener('load', () => setTimeout(() => document.getElementById('load').style.display = 'none', 1200));
   f.src = APP_URL;
-  setTimeout(() => { document.getElementById('help').style.display = 'block'; }, 8000);
+  setTimeout(() => { document.getElementById('help').style.display = 'block'; }, 9000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
